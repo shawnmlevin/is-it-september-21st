@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Is It September 21st?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Palatino', 'Georgia', serif;
+            background-color: #fffff8;
+            color: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .date-info {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 2rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="answer">NO</h1>
+        <div id="videoContainer" style="display: none;">
+            <div class="video-container">
+                <iframe 
+                    id="youtubeVideo"
+                    src="https://www.youtube.com/embed/Gs069dndIYk?autoplay=1&mute=0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        <p class="date-info" id="currentDate"></p>
+    </div>
+
+    <script>
+        function checkDate() {
+            const now = new Date();
+            const month = now.getMonth(); // 0-indexed (September = 8)
+            const day = now.getDate();
+            
+            const answer = document.getElementById('answer');
+            const videoContainer = document.getElementById('videoContainer');
+            const dateInfo = document.getElementById('currentDate');
+            
+            // Display current date
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            dateInfo.textContent = now.toLocaleDateString('en-US', options);
+            
+            if (month === 8 && day === 21) {
+                answer.textContent = 'YES';
+                videoContainer.style.display = 'block';
+            } else {
+                answer.textContent = 'NO';
+                videoContainer.style.display = 'none';
+            }
+        }
+        
+        // Check on load
+        checkDate();
+        
+        // Check every hour in case page is left open
+        setInterval(checkDate, 3600000);
+    </script>
+</body>
+</html>
