@@ -64,14 +64,7 @@
     <div class="container">
         <h1 id="answer">NO</h1>
         <div id="videoContainer" style="display: none;">
-            <div class="video-container">
-                <iframe 
-                    id="youtubeVideo"
-                    src="https://www.youtube.com/embed/Gs069dndIYk?autoplay=1&mute=0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen>
-                </iframe>
-            </div>
+            <div class="video-container" id="videoFrame"></div>
         </div>
         <p class="date-info" id="currentDate"></p>
     </div>
@@ -90,12 +83,23 @@
             const options = { year: 'numeric', month: 'long', day: 'numeric' };
             dateInfo.textContent = now.toLocaleDateString('en-US', options);
             
+            const videoFrame = document.getElementById('videoFrame');
+
             if (month === 8 && day === 21) {
                 answer.textContent = 'YES';
                 videoContainer.style.display = 'block';
+                // Only create the video player on Sept 21, so nothing plays on other days
+                if (!videoFrame.querySelector('iframe')) {
+                    videoFrame.innerHTML =
+                        '<iframe src="https://www.youtube.com/embed/Gs069dndIYk?autoplay=1&mute=0" ' +
+                        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+                        'allowfullscreen></iframe>';
+                }
             } else {
                 answer.textContent = 'NO';
                 videoContainer.style.display = 'none';
+                // Remove the player entirely (stops audio if the page was open past midnight)
+                videoFrame.innerHTML = '';
             }
         }
         
