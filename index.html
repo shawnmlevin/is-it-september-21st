@@ -35,6 +35,11 @@
             margin-bottom: 2rem;
         }
         
+        h1.long {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+        }
+
         .video-container {
             position: relative;
             padding-bottom: 56.25%;
@@ -85,18 +90,30 @@
             
             const videoFrame = document.getElementById('videoFrame');
 
+            // Only create a video player on the special days, so nothing plays otherwise
+            function showVideo(videoId) {
+                const current = videoFrame.querySelector('iframe');
+                if (current && current.dataset.videoId === videoId) return;
+                videoFrame.innerHTML =
+                    '<iframe data-video-id="' + videoId + '" ' +
+                    'src="https://www.youtube.com/embed/' + videoId + '?autoplay=1&mute=0" ' +
+                    'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+                    'allowfullscreen></iframe>';
+                videoContainer.style.display = 'block';
+            }
+
             if (month === 8 && day === 21) {
                 answer.textContent = 'YES';
-                videoContainer.style.display = 'block';
-                // Only create the video player on Sept 21, so nothing plays on other days
-                if (!videoFrame.querySelector('iframe')) {
-                    videoFrame.innerHTML =
-                        '<iframe src="https://www.youtube.com/embed/Gs069dndIYk?autoplay=1&mute=0" ' +
-                        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
-                        'allowfullscreen></iframe>';
-                }
+                answer.classList.remove('long');
+                showVideo('Gs069dndIYk');
+            } else if (month === 11 && day === 21) {
+                // Earth, Wind & Fire's Christmas version
+                answer.textContent = 'No, but it is December 21st';
+                answer.classList.add('long');
+                showVideo('CjCWhwdnCd0');
             } else {
                 answer.textContent = 'NO';
+                answer.classList.remove('long');
                 videoContainer.style.display = 'none';
                 // Remove the player entirely (stops audio if the page was open past midnight)
                 videoFrame.innerHTML = '';
